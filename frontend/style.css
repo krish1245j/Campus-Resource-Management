@@ -1,0 +1,182 @@
+@import "tailwindcss";
+@layer base {
+  body {
+    @apply bg-slate-50 text-slate-900 text-sm antialiased;
+    font-family: Inter, "Segoe UI", system-ui, sans-serif;
+    overflow-wrap: anywhere;
+  }
+  h1 {
+    @apply text-3xl font-bold tracking-tight;
+  }
+  h2 {
+    @apply text-lg font-semibold tracking-tight;
+  }
+  strong,
+  b {
+    @apply font-semibold;
+  }
+  p {
+    @apply text-slate-500 leading-relaxed;
+  }
+  button {
+    @apply inline-flex items-center justify-center gap-2 font-semibold cursor-pointer transition-colors disabled:cursor-wait disabled:opacity-60;
+  }
+  button:hover:not(:disabled) {
+    opacity: 0.86;
+  }
+  :focus-visible {
+    @apply outline-2 outline-teal-500 outline-offset-2;
+  }
+  form {
+    @apply flex flex-col gap-4;
+  }
+  label {
+    @apply grid gap-1.5 font-medium text-slate-700;
+  }
+  input,
+  select,
+  textarea {
+    @apply w-full min-w-0 py-2.5 px-3 border border-slate-300 rounded-lg bg-white text-slate-900 font-normal placeholder:text-slate-400;
+  }
+  dialog {
+    @apply m-auto text-slate-900;
+  }
+  dialog::backdrop {
+    background: rgb(15 23 42/0.48);
+  }
+  table {
+    @apply w-full text-left bg-white border-separate border-spacing-0 border border-slate-200 rounded-xl overflow-hidden;
+  }
+  th {
+    @apply bg-slate-100 text-slate-600 text-xs font-semibold whitespace-nowrap;
+  }
+  th,
+  td {
+    @apply px-4 py-4;
+  }
+  td {
+    @apply border-t border-slate-100 align-middle;
+    min-width: 125px;
+  }
+  td p {
+    @apply text-xs mt-1;
+  }
+  nav button {
+    @apply justify-start rounded-lg px-3 py-3 text-slate-300 hover:bg-white/10;
+  }
+  nav button[aria-current] {
+    @apply bg-white/10 text-teal-200;
+  }
+  @media (max-width: 540px) {
+    nav button {
+      font-size: 12px;
+      padding: 9px 7px;
+      gap: 4px;
+    }
+    nav svg {
+      display: none;
+    }
+    input,
+    select,
+    textarea {
+      font-size: 16px;
+    }
+  }
+}
+@layer components {
+  .navy {
+    background: #13283b;
+    color: white;
+  }
+  .eyebrow {
+    @apply text-[11px] uppercase font-bold tracking-[.14em];
+  }
+  .primary,
+  .subtle {
+    @apply rounded-lg px-4 py-2.5 min-h-11 whitespace-nowrap;
+  }
+  .primary {
+    @apply bg-teal-700 text-white;
+  }
+  .danger {
+    @apply bg-red-700;
+  }
+  .subtle {
+    @apply bg-white border border-slate-200;
+  }
+  .small {
+    @apply px-3 py-2 text-xs min-h-9;
+  }
+  .panel {
+    @apply bg-white border border-slate-200 rounded-xl shadow-xs;
+  }
+  .tile {
+    @apply inline-flex rounded-lg bg-teal-50 p-2.5 text-teal-800;
+  }
+  .badge {
+    @apply inline-flex rounded-full px-2.5 py-1 text-xs font-semibold whitespace-nowrap bg-slate-100 text-slate-600;
+  }
+  .PENDING {
+    @apply bg-amber-50 text-amber-800;
+  }
+  .APPROVED {
+    @apply bg-emerald-50 text-emerald-800;
+  }
+  .REJECTED {
+    @apply bg-red-50 text-red-800;
+  }
+  .COLLECTED {
+    @apply bg-blue-50 text-blue-800;
+  }
+  .RETURNED {
+    @apply bg-violet-50 text-violet-800;
+  }
+}
+@media (max-width: 760px) {
+  .singleAction {
+    flex-wrap: nowrap;
+    align-items: flex-start;
+  }
+  table,
+  tbody,
+  td {
+    display: block;
+  }
+  table {
+    border: 0;
+    background: transparent;
+  }
+  thead {
+    display: none;
+  }
+  tbody {
+    display: grid;
+    gap: 14px;
+  }
+  tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 16px;
+    gap: 12px;
+  }
+  td {
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    grid-column: 1/-1;
+  }
+  td:first-child {
+    grid-column: 1;
+    font-size: 16px;
+  }
+  td.statusCell {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  td:last-child button {
+    flex-grow: 1;
+  }
+}
